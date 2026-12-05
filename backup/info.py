@@ -12,5 +12,9 @@ def execute(args: Namespace):
     profiles = get_or_set(database_read(), 'profiles', [])
     if not profile_name in (profile['name'] for profile in profiles): raise expected(KeyError(f'Profile "{profile_name}" doesn\'t exist.'))
     profile: dict = profiles[next((index for index in range(len(profiles)) if profiles[index]['name'] == profile_name))]
-    longest_field_name = max(len(field_name) for field_name in profile.keys())
-    for field, value in profile.items(): print(f'{field}{' ' * (longest_field_name - len(str(field)))}: {'"' if type(value) == str else ''}{value}{'"' if type(value) == str else ''}')
+    print(
+        f'Name (name)                : {profile_name}\n'
+        f'Source path (source_path)  : {profile['source_path']}\n'
+        f'Backup path (backup_path)  : {profile['backup_path']}\n'
+        f'Keep last (prune_keep_last): {'All' if (prune_keep_last := profile['prune_keep_last']) == None else prune_keep_last}'
+    )

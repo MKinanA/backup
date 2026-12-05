@@ -7,7 +7,7 @@ if platform != 'linux':
 
 from argparse import ArgumentParser
 from pathlib import Path
-from . import list, create, info, modify, validate, run, check, schedule, delete
+from . import list, create, info, modify, validate, run, check, schedule, delete, prune
 from .utils.expected_exception import EXPECTED_EXCEPTION_ATTR
 
 DATABASE_PATH = (Path(__file__).parent / 'database.json').resolve()
@@ -25,6 +25,7 @@ def main() -> int:
     check.register_subparser(subparsers)
     schedule.register_subparser(subparsers)
     delete.register_subparser(subparsers)
+    prune.register_subparser(subparsers)
 
     args = parser.parse_args()
 

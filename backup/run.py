@@ -9,7 +9,7 @@ from .utils.expected_exception import expected_exception as expected
 
 BACKUP_ARCHIVE_FILE_EXTENSION = '.tar.gz'
 BACKUP_ARCHIVE_HASH_ALGORITHM = 'sha256'
-BACKUP_ARCHIVE_TIMESTAMP_FORMAT = '%Y-%m-%d-%H-%M-%S'
+BACKUP_ARCHIVE_TIMESTAMP_FORMAT = '%Y-%m-%d-%H-%M-%S-%f'
 
 def register_subparser(subparsers: _SubParsersAction[ArgumentParser]):
     parser = subparsers.add_parser('run', help='Run a backup profile, creating an archive of the source file/directory and storing it in the backup directory.')
