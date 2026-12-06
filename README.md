@@ -42,7 +42,7 @@
 
   ### 1. Dependencies
   Make sure your environment has these installed:
-  - Python >=3.12
+  - Python >=3.14
   - A cron implementation for your distro (e.g. `cron` for Debian/Ubuntu, `cronie` for Arch, etc.)
   - Python packages inside `requirements.txt`
 
