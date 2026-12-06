@@ -25,7 +25,9 @@ def execute(args: Namespace):
     print(f'Created new backup profile "{profile_name}".')
 
 def parse_prune_keep_last(value: str) -> int | None:
-    try: return int(value)
+    try:
+        if (int_value := int(value)) < 1: raise ValueError
+        return int_value
     except ValueError, TypeError:
         if value is None or value.lower() in ('null', 'all'): return None
-        else: raise ArgumentTypeError('Must be a number or `null`/`all`.')
+        else: raise ArgumentTypeError('Must be a number greater or equal to 1, or `null`/`all`.')
