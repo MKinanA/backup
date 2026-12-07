@@ -39,6 +39,12 @@
 
 ---
 
+## Documentations
+  ### [1. Dokumentasi Pembuatan](docs/1_Dokumentasi_Pembuatan.md)
+  ### [2. Dokumentasi Uji Coba](docs/2_Dokumentasi_Uji_Coba.md)
+
+---
+
 ## Quickstart
 
   ### 1. Dependencies
